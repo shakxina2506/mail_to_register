@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p> tizimga kirish</p>
+<form method="post">
+{% csrf_token %}
+{{ from.as_p }}
+<button type="submit">submit</button>
+<a href="{% url 'register' %}">royxatdan o'tish</a>
+
+</form>
+</body>
+</html>
