@@ -41,7 +41,6 @@ INSTALLED_APPS = [
     'blog',
     'sms',
     'users',
-    'main'
 ]
 
 MIDDLEWARE = [

@@ -1,46 +1,43 @@
-from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
-from .forms import FeedbackForm
-from .models import Post,Feedback
+from django.shortcuts import render, redirect
+from .forms import FeedbackForm, PostForm
+from .models import Post, Feedback
 
-@login_required
+
 def home(request):
     posts = Post.objects.all()
-    return render(request, 'home.html', {'posts':posts})
+    return render(request, 'home.html', {'posts': posts})
+
+def post(request):
+    posts = Post.objects.filter(is_active=True)
+    return render(request, 'post.html', {'posts': posts})
 
 
-@login_required
-def post_detail(request,slug):
-    post = get_object_or_404(Post,slug=slug)
-    return render(request, 'post_detail.html', {'post':post})
+
+def post_create(request):
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            form.save()
+    else:
+        form = PostForm()
+    return redirect('post_list.html',{'form': form})
 
 
-@login_required
 def about(request):
-    posts = Post.objects.all()
-    return render(request, 'about.html', {'posts':posts})
-
+    return render(request, 'about.html')
 
 def feedback(request):
     if request.method == 'POST':
         form = FeedbackForm(request.POST)
         if form.is_valid():
-            request.session['user_name'] = form.cleaned_data.get('name')
             form.save()
-            return redirect('thanks')
+            return redirect('feedback')
+
     else:
         form = FeedbackForm()
-    return render(request, 'feedback.html', {'form': form})
+    context = {
+        'form':form,
+        'feedback':Feedback.objects.filter(is_active=True).order_by('-created_at')
+     }
+    return render(request,'feedback.html',context)
 
-
-def register(request):
-    if request.method == 'POST':
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('login')
-    else:
-        form = UserCreationForm()
-
-    return render(request, 'register.html', {'form': form})

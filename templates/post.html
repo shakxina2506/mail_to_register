@@ -6,11 +6,14 @@
 </head>
 <body>
 {% for post in posts  %}
-<p> {{ post.title }}</p>
-<p> {{ post.content }}</p>
+ <h3>Title:{{ post.title }}</h3>
+ <p>Content:{{ post.content }}</p>
 
 {% empty %}
 <h1> Bu yerda postlar yoq</h1>
 {% endfor %}
+  <a href="{% url 'post_create' %}">Yangi Post Qo‘shish</a><br>
+<a href="{% url 'home' %}">Asosiy sahifaga qaytish</a>
+
 </body>
 </html>

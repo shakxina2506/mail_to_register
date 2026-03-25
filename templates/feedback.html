@@ -5,6 +5,22 @@
     <title>Title</title>
 </head>
 <body>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">submit</button>
+</form>
+{% for  f in feedback %}
+<p>Name{{f.name}}</p>
+<p>email{{f.email}}</p>
+<p>question{{f.question}}</p>
+
+{% empty  %}
+<p> No question</p>
+
+{% endfor %}
+<a href="{% url 'home' %}"> ortga qaytish</a>
+
 
 </body>
 </html>
